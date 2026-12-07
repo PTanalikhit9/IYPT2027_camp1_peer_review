@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Peer Review</title>
+<style>
+:root{font:16px/1.55 system-ui,sans-serif;color:#172943;background:#edf2f8;--blue:#2859aa;--line:#d5dfeb;--muted:#52647a;--good:#185c42;--bad:#982c45}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0}header{background:#142740;color:white}header div,main{width:min(1200px,100% - 32px);margin:auto}header div{min-height:70px;display:flex;align-items:center;justify-content:space-between}header strong{font-size:1.2rem}main{padding:28px 0 60px}h1,h2,h3,p{margin:0}h1{font-size:clamp(1.7rem,4vw,2.4rem);line-height:1.2}h2{font-size:1.17rem}h3{font-size:1rem}.muted,small{color:var(--muted)}.box,.card{background:white;border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 26px #1427400c}.box{padding:clamp(18px,4vw,30px);margin:auto}.login{max-width:460px;margin-top:26px}.student{max-width:820px;margin:auto}.toolbar,nav,.choices{display:flex;gap:8px;flex-wrap:wrap;align-items:center}nav{margin:14px 0}button,input,textarea,select{font:inherit}button{padding:9px 14px;border:0;border-radius:9px;background:var(--blue);color:white;font-weight:650;cursor:pointer}button.secondary,nav button{background:#e2eaf6;color:#234478}nav button[aria-pressed=true]{background:var(--blue);color:white}nav button:disabled{background:#d8dde3;color:#526071;opacity:1}button:disabled{opacity:.55;cursor:default}.danger,nav button.risk{color:var(--bad);background:#fce3e8}nav button.risk[aria-pressed=true]{background:var(--bad);color:white}:focus-visible{outline:3px solid #4183e8;outline-offset:2px}
+form{display:grid;gap:13px;margin-top:15px}label,legend{font-weight:650}input:not([type=checkbox],[type=radio]),textarea,select{width:100%;display:block;margin-top:4px;padding:9px 10px;border:1px solid #adc0d4;border-radius:8px;color:inherit;background:#fff}textarea{resize:vertical}fieldset{min-width:0;border:1px solid var(--line);border-radius:12px;padding:12px;margin:0;display:grid;gap:10px}.choices label input{position:absolute;opacity:0}.choices span{display:block;border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer}.choices input:focus-visible+span{outline:3px solid #4183e8}.choices input[value=good]:checked+span{background:var(--good);color:white}.choices input[value=bad]:checked+span{background:var(--bad);color:white}.scores{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px}.scores label{font-size:.88rem}.status{margin-top:8px;min-height:1.5em}.status[data-error=true],.flag{color:var(--bad);font-weight:650}.task{padding:10px 12px;border-radius:9px;margin:12px 0;background:#e6f4ec;color:var(--good)}.task.pending{background:#fce3e8;color:var(--bad);font-weight:700}.flag{display:inline-block;margin-left:6px}.head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.search{display:block;max-width:360px;margin:12px 0}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,365px),1fr));gap:14px;align-items:start;margin-top:12px}.card{overflow:hidden}.card header{background:white;color:inherit;padding:14px}.card header.nominated{position:relative;padding-right:53px}.crown{position:absolute;top:12px;right:12px;display:grid;place-items:center;width:32px;height:32px;border:1px solid #efd68d;border-radius:9px;background:#fff4cf;font-size:18px;line-height:1}.peer{background:#f5f8fd;padding:12px;border-top:1px solid var(--line)}.sides{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line)}.side{min-width:0;padding:10px;background:#edf8f0;color:var(--good)}.side.bad{background:#fff0f2;color:var(--bad)}details{margin-top:7px;padding:7px 9px;border-radius:8px;background:white;color:#172943;overflow-wrap:anywhere}summary{cursor:pointer;font-weight:650}summary small{display:block;margin-left:14px;font-weight:400}.comment{white-space:pre-wrap;margin:7px 0}.score-list{display:grid;grid-template-columns:1fr auto;gap:2px 9px;margin:7px 0}.score-list dd{margin:0}.subhead{margin-top:14px}dialog{width:min(590px,calc(100% - 30px));max-height:90vh}dialog::backdrop{background:#1729438c}
+</style>
+<body>
+<header><div><strong>Peer Review</strong><button class="secondary" id="sign-out" hidden>Sign out</button></div></header>
+<main>
+<section class="box login" id="login">
+<h1>Sign in</h1>
+<form id="login-form"><label>Access key<input name="key" type="password" autocomplete="off" maxlength="100" required></label><button>Continue</button></form>
+<p class="status" id="login-status" role="status"></p>
+</section>
+<section class="student" id="student" hidden>
+<h1 id="student-name"></h1>
+<nav aria-label="Student workspace">
+<button id="tab-report">Submit a report</button>
+<button id="tab-group">Group evaluation</button>
+<button id="tab-preview">Submission preview and task</button>
+</nav>
+<section class="box" id="page-report"><h2>Submit a report</h2><form id="report-form"></form><p class="status" id="report-status" role="status"></p></section>
+<section class="box" id="page-group" hidden><h2 lang="th">ใบให้คะแนนสมาชิกในกลุ่ม</h2><form id="group-form"></form><p class="status" id="group-status" role="status"></p></section>
+<section class="box" id="page-preview" hidden>
+<h2>Submission preview and task</h2>
+<p class="task" id="task" role="status"></p>
+<button id="student-refresh" class="secondary">Refresh</button>
+<p class="status" id="preview-status" role="status"></p>
+<div id="own-submissions"></div>
+</section>
+</section>
+<section id="board" hidden>
+<div class="head"><div><h1>Preview board</h1><p class="muted" id="board-role"></p></div><div class="toolbar"><button id="board-refresh" class="secondary">Refresh</button><button id="export" hidden>Download Excel</button></div></div>
+<label class="search">Search by name or school<input type="search" id="search"></label>
+<p class="status" id="board-status" role="status"></p><div class="cards" id="cards"></div>
+</section>
+<dialog class="box" id="edit-dialog"><h2>Edit report</h2><form id="edit-form"></form><p class="status" id="edit-status" role="status"></p></dialog>
+</main>
+<script>
+'use strict';
+const PROJECT_URL = 'https://zthhjcngwiaqmhpmluyc.supabase.co';
+const PUBLIC_KEY = 'sb_publishable_kXbo0sEzjuZuxnOQLNgs9Q_nwYReszs';
+const $ = id => document.getElementById(id);
+const rubric = [
+  ['experiment','การทดลอง'], ['theory','ทฤษฎี/ความรู้ฟิสิกส์'],
+  ['cooperation','การให้ความร่วมมือ/ช่วยเหลือในกลุ่ม'], ['leadership','ภาวะผู้นำ']
+];
+const empty = () => ({reports:[], evaluations:[], groups:[], nominee_ids:[]});
+let session = null, data = empty(), draftId, timer, revision = 0, tab = 'report';
+
+function el(tag, text, cls) {
+  const element = document.createElement(tag);
+  if (text != null) element.textContent = text;
+  if (cls) element.className = cls;
+  return element;
+}
+function status(id, text = '', error = false) {
+  $(id).textContent = text;
+  $(id).dataset.error = error;
+}
+function control(tag, name, attributes = {}) {
+  const input = el(tag);
+  input.name = name;
+  Object.assign(input, attributes);
+  return input;
+}
+function label(text, input) {
+  const result = el('label',text);
+  result.append(input);
+  return result;
+}
+function button(text, action, cls = 'secondary') {
+  const result = el('button',text,cls);
+  result.type = 'button';
+  result.onclick = action;
+  return result;
+}
+function options(select, choices, placeholder) {
+  const first = el('option',placeholder);
+  first.value = '';
+  select.replaceChildren(first);
+  for (const student of choices) {
+    const option = el('option',student.name);
+    option.value = student.id;
+    select.append(option);
+  }
+}
+const nameOf = id => session.students.find(s => s.id === id)?.name ?? '';
+async function api(actor, action, payload = {}) {
+  if (!PROJECT_URL || !PUBLIC_KEY) throw new Error('Configure the Supabase URL and publishable key first.');
+  const response = await fetch(PROJECT_URL.replace(/\/$/,'') + '/rest/v1/rpc/peer_review', {
+    method:'POST', cache:'no-store', signal:AbortSignal.timeout(15000),
+    headers:{apikey:PUBLIC_KEY,'Content-Type':'application/json'},
+    body:JSON.stringify({p_key:actor.key,p_action:action,p_data:payload})
+  });
+  if (!response.ok) throw new Error('The server could not complete the request. Try again.');
+  const result = await response.json();
+  if (result.error) throw new Error(result.error);
+  return result;
+}
+
+$('login-form').onsubmit = async event => {
+  event.preventDefault();
+  const form = event.currentTarget, submit = form.querySelector('button');
+  const key = form.elements.key.value.trim();
+  const credential = {key: key.length === 8 ? key.toUpperCase() : key};
+  submit.disabled = true;
+  status('login-status','Checking access…');
+  try {
+    const access = await api(credential,'open');
+    const actor = {...credential,...access};
+    const student = actor.role === 'student';
+    const initial = await api(actor,student ? 'mine' : 'board');
+    session = actor;
+    data = initial;
+    form.reset();
+    $('login').hidden = true;
+    $('sign-out').hidden = false;
+    if (student) {
+      $('student').hidden = false;
+      $('student-name').textContent = actor.name;
+      setupReport($('report-form'));
+      setupGroup();
+      updateStudent();
+      showTab('report');
+    } else {
+      $('board').hidden = false;
+      $('board-role').textContent = actor.role === 'admin' ? 'Administrator' : 'Read-only access';
+      $('export').hidden = actor.role !== 'admin';
+      renderBoard();
+      timer = setInterval(() => {if (!document.hidden) refresh();},15000);
+    }
+  } catch (err) {
+    status('login-status',err.message,true);
+  } finally {
+    submit.disabled = false;
+  }
+};
+$('sign-out').onclick = () => {
+  clearInterval(timer);
+  session = null; data = empty(); draftId = null;
+  $('edit-dialog').close();
+  for (const id of ['student','board','sign-out']) $(id).hidden = true;
+  for (const id of ['report-form','group-form','own-submissions','cards','edit-form','student-name']) $(id).replaceChildren();
+  for (const id of ['login-status','report-status','group-status','preview-status','board-status','edit-status']) status(id);
+  $('search').value = '';
+  $('login').hidden = false;
+  $('login-form').elements.key.focus();
+};
+function showTab(next) {
+  if (next === 'group' && data.groups.length) next = 'preview';
+  tab = next;
+  for (const section of ['report','group','preview']) {
+    $('page-'+section).hidden = section !== tab;
+    $('tab-'+section).setAttribute('aria-pressed',String(section === tab));
+  }
+  if (tab === 'preview') refresh(true);
+}
+for (const section of ['report','group','preview']) $('tab-'+section).onclick = () => showTab(section);
+
+async function refresh(manual = false) {
+  const actor = session;
+  if (!actor) return;
+  const student = actor.role === 'student', id = student ? 'preview-status' : 'board-status';
+  const request = ++revision;
+  if (manual) status(id,'Loading…');
+  try {
+    const latest = await api(actor,student ? 'mine' : 'board');
+    if (actor !== session || revision !== request) return;
+    const changed = JSON.stringify(data) !== JSON.stringify(latest);
+    data = latest;
+    if (student) updateStudent();
+    else if (changed) renderBoard();
+    status(id,student ? '' : 'Updated ' + new Date().toLocaleTimeString());
+  } catch (err) {
+    if (actor === session && request === revision) status(id,err.message,true);
+  }
+}
+$('board-refresh').onclick = $('student-refresh').onclick = () => refresh(true);
+$('search').oninput = renderBoard;
+document.addEventListener('visibilitychange',() => {
+  if (!document.hidden && session && (session.role !== 'student' || tab === 'preview')) refresh();
+});
+
+function reportFields(form, report) {
+  const target = control('select','target',{required:true});
+  options(target,session.students.filter(s => s.id !== (report?.author ?? session.id)),'Choose a student');
+  const summary = control('input','summary',{required:true,maxLength:120,placeholder:'e.g. Clear explanation'});
+  const comment = control('textarea','comment',{required:true,maxLength:4000,rows:4});
+  const traits = el('fieldset'), choices = el('div',null,'choices');
+  traits.append(el('legend','Report type'),choices);
+  for (const [value,text] of [['good','Good traits'],['bad','Bad traits']]) {
+    const option = el('label');
+    option.append(control('input','trait',{type:'radio',value,required:true}),el('span',text));
+    choices.append(option);
+  }
+  const actions = el('div',null,'toolbar'), submit = el('button',report ? 'Save changes' : 'Submit report');
+  actions.append(submit);
+  if (report) actions.append(button('Cancel',() => $('edit-dialog').close()));
+  form.replaceChildren(label('Student',target),label('Report summary',summary),traits,label('Comment',comment),actions);
+  if (report) {
+    target.value = report.target; summary.value = report.summary;
+    form.elements.trait.value = report.trait; comment.value = report.comment;
+  }
+  return submit;
+}
+function setupReport(form, report = null) {
+  const submit = reportFields(form,report), id = report ? 'edit-status' : 'report-status';
+  const read = () => ({
+    target:Number(form.elements.target.value),summary:form.elements.summary.value.trim(),
+    trait:form.elements.trait.value,comment:form.elements.comment.value.trim()
+  });
+  const validate = () => {submit.disabled = !Object.values(read()).every(Boolean);};
+  form.oninput = () => {if (!report) draftId = null; validate();};
+  validate();
+  form.onsubmit = async event => {
+    event.preventDefault();
+    const actor = session;
+    if (submit.disabled) return;
+    const payload = {...read(),id:report?.id ?? (draftId ||= crypto.randomUUID())};
+    const controls = [...form.elements];
+    controls.forEach(c => c.disabled = true);
+    status(id,'Saving…');
+    try {
+      await api(actor,report ? 'edit_report' : 'report',payload);
+      if (actor !== session) return;
+      if (report) {$('edit-dialog').close(); await refresh(true);}
+      else {form.reset(); draftId = null; status(id,'Report submitted.');}
+    } catch (err) {
+      if (actor === session) status(id,err.message,true);
+    } finally {
+      if (actor === session) {controls.forEach(c => c.disabled = false); validate();}
+    }
+  };
+}
+
+function setupGroup() {
+  const form = $('group-form');
+  form.replaceChildren(label('ชื่อผู้ให้คะแนน',control('input','reviewer',{readOnly:true,value:session.name})),
+    label('กลุ่ม',control('input','group_name',{required:true,maxLength:80})));
+  const peers = session.students.filter(s => s.id !== session.id);
+  for (const i of [1,2]) {
+    const fieldset = el('fieldset'), scores = el('div',null,'scores');
+    const target = control('select','target'+i,{required:true});
+    options(target,peers,'เลือกสมาชิก');
+    for (const [name,text] of rubric) {
+      const score = control('select',name+i,{required:true});
+      options(score,Array.from({length:6},(_,id) => ({id,name:String(id)})),'เลือกคะแนน');
+      scores.append(label(text+' / 5',score));
+    }
+    fieldset.append(el('legend','สมาชิกคนที่ '+i),label('ชื่อ',target),scores,
+      label('ความเห็นต่อเพื่อน พร้อมระบุข้อดีและข้อเสีย',control('textarea','comment'+i,{required:true,maxLength:4000,rows:4})),
+      label('ติดธงเพื่อให้พิจารณาเป็นพิเศษ',control('input','flagged'+i,{type:'checkbox'})));
+    form.append(fieldset);
+  }
+  const nominee = control('select','nominee'), reason = control('textarea','reason',{maxLength:4000,rows:3});
+  const submit = el('button','Submit group evaluation');
+  form.append(label('เสนอชื่อตัวแทนกลุ่ม (ไม่บังคับและไม่มีผลต่อคะแนน)',nominee),label('เหตุผล',reason),submit);
+  const refreshNominees = () => {
+    const previous = nominee.value;
+    const ids = [session.id,Number(form.elements.target1.value),Number(form.elements.target2.value)];
+    options(nominee,session.students.filter(s=>ids.includes(s.id)),'ไม่เสนอชื่อ');
+    if ([...nominee.options].some(o=>o.value===previous)) nominee.value=previous;
+    reason.required=Boolean(nominee.value);
+  };
+  refreshNominees();
+  form.oninput = event => {
+    if (['target1','target2','nominee'].includes(event.target.name)) refreshNominees();
+  };
+  form.onsubmit = async event => {
+    event.preventDefault();
+    if (data.groups.length || submit.disabled) return;
+    const actor = session, fields = form.elements;
+    const members = [1,2].map(i => ({
+      target:Number(fields['target'+i].value),comment:fields['comment'+i].value.trim(),
+      flagged:fields['flagged'+i].checked,
+      ...Object.fromEntries(rubric.map(([key])=>[key,fields[key+i].value === '' ? null : Number(fields[key+i].value)]))
+    }));
+    if (members[0].target === members[1].target || members.some(m=>!m.comment) ||
+        !fields.group_name.value.trim() || Boolean(nominee.value)!==Boolean(reason.value.trim())) {
+      status('group-status','Choose distinct members, complete both comments and check the nomination fields.',true);
+      return;
+    }
+    const payload = {group_name:fields.group_name.value.trim(),members,nominee:nominee.value ? Number(nominee.value) : null,reason:reason.value.trim()};
+    if (!confirm('Submit this evaluation? You can only submit it once.')) return;
+    const controls = [...fields];
+    controls.forEach(c=>c.disabled=true);
+    status('group-status','Saving…');
+    try {
+      await api(actor,'group',payload);
+      if (actor !== session) return;
+      data.groups = [{group_name:payload.group_name,nominee:payload.nominee,reason:payload.reason}];
+      data.evaluations = members.map(m=>({...m,author_name:actor.name,group_name:payload.group_name}));
+      updateStudent();
+      showTab('preview');
+    } catch (err) {
+      if (actor === session) {
+        status('group-status',err.message,true);
+        await refresh();
+        if (data.groups.length && tab === 'group') showTab('preview');
+      }
+    } finally {
+      if (actor === session && !data.groups.length) controls.forEach(c=>c.disabled=false);
+    }
+  };
+}
+function evaluationDetails(e, title) {
+  const detail = el('details'), summary = el('summary',title);
+  if (e.flagged) summary.append(el('span','⚑ Needs attention','flag'));
+  const scores = el('dl',null,'score-list');
+  for (const [key,text] of rubric) scores.append(el('dt',text),el('dd',e[key]+' / 5'));
+  detail.append(summary,el('p','กลุ่ม '+e.group_name,'muted'),scores,el('p',e.comment,'comment'));
+  return detail;
+}
+function reportDetails(r, title, byline) {
+  const detail = el('details'), summary = el('summary',title);
+  if (byline) summary.append(el('small',byline));
+  detail.append(summary,el('p',r.comment,'comment'));
+  if (session.role === 'admin') {
+    const actions = el('div',null,'toolbar');
+    actions.append(button('Edit',() => {
+      status('edit-status');
+      setupReport($('edit-form'),r);
+      $('edit-dialog').showModal();
+    }),button('Delete',async () => {
+      if (!confirm('Delete this report?')) return;
+      const actor = session;
+      try {await api(actor,'delete_report',{id:r.id}); if (actor === session) await refresh(true);}
+      catch (err) {if (actor === session) status('board-status',err.message,true);}
+    },'danger'));
+    detail.append(actions);
+  }
+  return detail;
+}
+function updateStudent() {
+  const group = data.groups[0], complete = Boolean(group);
+  $('tab-group').disabled = complete;
+  $('tab-group').textContent = complete ? 'Group evaluation · submitted' : 'Group evaluation';
+  $('tab-preview').classList.toggle('risk',!complete);
+  $('tab-preview').textContent = (complete ? '' : '⚠ ')+'Submission preview and task';
+  $('task').classList.toggle('pending',!complete);
+  $('task').textContent = complete ? 'Group evaluation submitted.' : '⚠ At risk of score deduction due to no submission of group evaluation.';
+  if (complete) for (const field of $('group-form').elements) field.disabled = true;
+  const content = $('own-submissions');
+  content.replaceChildren(el('h3','My group evaluation','subhead'));
+  if (group) {
+    content.append(el('p','กลุ่ม '+group.group_name,'muted'));
+    if (group.nominee != null) content.append(el('p','ตัวแทนกลุ่ม '+nameOf(group.nominee)),el('p',group.reason,'comment'));
+    for (const e of data.evaluations) content.append(evaluationDetails(e,nameOf(e.target)));
+  } else content.append(el('p','No group evaluation submitted.','muted'));
+  content.append(el('h3','My reports','subhead'));
+  for (const r of data.reports) content.append(reportDetails(r,r.summary,nameOf(r.target)+' · '+(r.trait === 'good' ? 'Good traits' : 'Bad traits')));
+  if (!data.reports.length) content.append(el('p','No reports submitted.','muted'));
+}
+function renderBoard() {
+  if (!session || session.role === 'student') return;
+  const list = $('cards'), query = $('search').value.trim().toLocaleLowerCase();
+  const open = new Set([...list.querySelectorAll('details[open]')].map(d=>d.dataset.id));
+  const students = session.students.filter(s=>(s.name+' '+s.school).toLocaleLowerCase().includes(query));
+  const nominees = new Set(data.nominee_ids ?? []);
+  const cards = students.map(s => {
+    const evaluations = data.evaluations.filter(e=>e.target===s.id);
+    const card = el('article',null,'card'), title = el('header');
+    const heading = el('h2',s.name);
+    if (evaluations.some(e=>e.flagged)) heading.append(el('span','⚑','flag'));
+    title.append(heading,el('p',s.school,'muted'));
+    if (nominees.has(s.id)) {
+      title.classList.add('nominated');
+      const crown = el('span','👑','crown');
+      crown.title = 'Nominated as group representative';
+      crown.setAttribute('role','img');
+      crown.setAttribute('aria-label',crown.title);
+      title.append(crown);
+    }
+    const peer = el('section',null,'peer');
+    peer.append(el('h3','Peer review'));
+    if (!evaluations.length) peer.append(el('small','No evaluations'));
+    for (const e of evaluations) {
+      const item = evaluationDetails(e,e.author_name);
+      item.dataset.id = 'peer-'+e.author+'-'+s.id;
+      item.open = open.has(item.dataset.id);
+      peer.append(item);
+    }
+    const sides = el('div',null,'sides');
+    for (const [trait,text] of [['good','Good traits'],['bad','Bad traits']]) {
+      const side = el('section',null,'side '+trait);
+      side.append(el('h3',text));
+      const matches = data.reports.filter(r=>r.target===s.id && r.trait===trait);
+      if (!matches.length) side.append(el('small','No reports'));
+      for (const r of matches) {
+        const item = reportDetails(r,r.summary,r.author_name);
+        item.dataset.id = r.id;
+        item.open = open.has(r.id);
+        side.append(item);
+      }
+      sides.append(side);
+    }
+    card.append(title,peer,sides);
+    return card;
+  });
+  list.replaceChildren(...cards);
+  if (!cards.length) list.append(el('p','No matching students.'));
+}
+
+const xmlNamespace = 'http://schemas.openxmlformats.org/spreadsheetml/2006/main';
+const relNamespace = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships';
+const packageNamespace = 'http://schemas.openxmlformats.org/package/2006/relationships';
+const xml = value => [...String(value ?? '')].filter(c => {
+  const n=c.codePointAt(0);
+  return n===9 || n===10 || n===13 || (n>=32 && n<=0xd7ff) || (n>=0xe000 && n<=0xfffd) || n>=0x10000;
+}).join('').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]);
+function archive(files) {
+  const encoder = new TextEncoder(), contents=[], central=[];
+  let offset=0, directorySize=0;
+  for (const [path,value] of Object.entries(files)) {
+    const name=encoder.encode(path), bytes=encoder.encode('<?xml version="1.0" encoding="UTF-8"?>'+value);
+    let crc = -1;
+    for (const byte of bytes) {
+      crc ^= byte;
+      for (let i=0;i<8;i++) crc=(crc>>>1)^((crc&1)?0xedb88320:0);
+    }
+    crc=(crc^-1)>>>0;
+    const local=new DataView(new ArrayBuffer(30)), directory=new DataView(new ArrayBuffer(46));
+    local.setUint32(0,0x04034b50,true); local.setUint16(4,20,true); local.setUint16(12,33,true);
+    local.setUint32(14,crc,true); local.setUint32(18,bytes.length,true); local.setUint32(22,bytes.length,true);
+    local.setUint16(26,name.length,true);
+    directory.setUint32(0,0x02014b50,true); directory.setUint16(4,20,true); directory.setUint16(6,20,true);
+    directory.setUint16(14,33,true); directory.setUint32(16,crc,true); directory.setUint32(20,bytes.length,true);
+    directory.setUint32(24,bytes.length,true); directory.setUint16(28,name.length,true); directory.setUint32(42,offset,true);
+    contents.push(local.buffer,name,bytes); central.push(directory.buffer,name);
+    offset+=30+name.length+bytes.length; directorySize+=46+name.length;
+  }
+  const end=new DataView(new ArrayBuffer(22));
+  end.setUint32(0,0x06054b50,true); end.setUint16(8,central.length/2,true); end.setUint16(10,central.length/2,true);
+  end.setUint32(12,directorySize,true); end.setUint32(16,offset,true);
+  return new Blob([...contents,...central,end.buffer],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+}
+function workbook(students, records) {
+  const byId=new Map(students.map(s=>[s.id,s.name]));
+  const complete=new Set(records.groups.map(g=>g.author));
+  const sheets=[
+    ['Students',[['ID','Name','School','Group evaluation'],...students.map(s=>[s.id,s.name,s.school,complete.has(s.id)?'Submitted':'Pending'])]],
+    ['Reports',[['Student','Reporter','Summary','Type','Comment','Timestamp'],...records.reports.map(r=>[byId.get(r.target),r.author_name,r.summary,r.trait,r.comment,r.created_at])]],
+    ['Peer evaluations',[['Student','Reviewer','Group',...rubric.map(([,title])=>title),'Comment','Flagged'],
+      ...records.evaluations.map(e=>[byId.get(e.target),e.author_name,e.group_name,...rubric.map(([key])=>e[key]),e.comment,e.flagged?'Yes':'No'])]],
+    ['Group submissions',[['Reviewer','Group','Nominee','Reason','Timestamp'],
+      ...records.groups.map(g=>[byId.get(g.author),g.group_name,byId.get(g.nominee),g.reason,g.created_at])]]
+  ];
+  const mime='application/vnd.openxmlformats-officedocument.spreadsheetml';
+  const files={
+    '[Content_Types].xml':'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="'+mime+'.sheet.main+xml"/>'+
+      sheets.map((_,i)=>'<Override PartName="/xl/worksheets/sheet'+(i+1)+'.xml" ContentType="'+mime+'.worksheet+xml"/>').join('')+'</Types>',
+    '_rels/.rels':'<Relationships xmlns="'+packageNamespace+'"><Relationship Id="rId1" Type="'+relNamespace+'/officeDocument" Target="xl/workbook.xml"/></Relationships>',
+    'xl/workbook.xml':'<workbook xmlns="'+xmlNamespace+'" xmlns:r="'+relNamespace+'"><sheets>'+
+      sheets.map(([name],i)=>'<sheet name="'+name+'" sheetId="'+(i+1)+'" r:id="rId'+(i+1)+'"/>').join('')+'</sheets></workbook>',
+    'xl/_rels/workbook.xml.rels':'<Relationships xmlns="'+packageNamespace+'">'+sheets.map((_,i)=>'<Relationship Id="rId'+(i+1)+'" Type="'+relNamespace+'/worksheet" Target="worksheets/sheet'+(i+1)+'.xml"/>').join('')+'</Relationships>'
+  };
+  sheets.forEach(([,rows],i)=>{
+    files['xl/worksheets/sheet'+(i+1)+'.xml']='<worksheet xmlns="'+xmlNamespace+'"><sheetData>'+
+      rows.map((row,j)=>'<row r="'+(j+1)+'">'+row.map((value,k)=>'<c r="'+String.fromCharCode(65+k)+(j+1)+'"'+
+        (typeof value==='number'?'><v>'+value+'</v>':' t="inlineStr"><is><t xml:space="preserve">'+xml(value)+'</t></is>')+'</c>').join('')+'</row>').join('')+
+      '</sheetData></worksheet>';
+  });
+  return archive(files);
+}
+$('export').onclick = async () => {
+  const actor=session;
+  if (actor?.role!=='admin') return;
+  $('export').disabled=true;
+  try {
+    const records=await api(actor,'board');
+    if (session!==actor) return;
+    const url=URL.createObjectURL(workbook(actor.students,records)), link=el('a');
+    link.href=url; link.download='peer-review.xlsx'; link.click();
+    setTimeout(()=>URL.revokeObjectURL(url),30000);
+  } catch (err) {if (session===actor) status('board-status',err.message,true);}
+  finally {$('export').disabled=false;}
+};
+</script>
+</body>
+</html>
