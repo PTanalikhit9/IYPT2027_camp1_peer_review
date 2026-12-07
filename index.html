@@ -7,7 +7,7 @@
 <style>
 :root{font:16px/1.55 system-ui,sans-serif;color:#172943;background:#edf2f8;--blue:#2859aa;--line:#d5dfeb;--muted:#52647a;--good:#185c42;--bad:#982c45}
 *{box-sizing:border-box}[hidden]{display:none!important}body{margin:0}header{background:#142740;color:white}header div,main{width:min(1200px,100% - 32px);margin:auto}header div{min-height:70px;display:flex;align-items:center;justify-content:space-between}header strong{font-size:1.2rem}main{padding:28px 0 60px}h1,h2,h3,p{margin:0}h1{font-size:clamp(1.7rem,4vw,2.4rem);line-height:1.2}h2{font-size:1.17rem}h3{font-size:1rem}.muted,small{color:var(--muted)}.box,.card{background:white;border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 26px #1427400c}.box{padding:clamp(18px,4vw,30px);margin:auto}.login{max-width:460px;margin-top:26px}.student{max-width:820px;margin:auto}.toolbar,nav,.choices{display:flex;gap:8px;flex-wrap:wrap;align-items:center}nav{margin:14px 0}button,input,textarea,select{font:inherit}button{padding:9px 14px;border:0;border-radius:9px;background:var(--blue);color:white;font-weight:650;cursor:pointer}button.secondary,nav button{background:#e2eaf6;color:#234478}nav button[aria-pressed=true]{background:var(--blue);color:white}nav button:disabled{background:#d8dde3;color:#526071;opacity:1}button:disabled{opacity:.55;cursor:default}.danger,nav button.risk{color:var(--bad);background:#fce3e8}nav button.risk[aria-pressed=true]{background:var(--bad);color:white}:focus-visible{outline:3px solid #4183e8;outline-offset:2px}
-form{display:grid;gap:13px;margin-top:15px}label,legend{font-weight:650}input:not([type=checkbox],[type=radio]),textarea,select{width:100%;display:block;margin-top:4px;padding:9px 10px;border:1px solid #adc0d4;border-radius:8px;color:inherit;background:#fff}textarea{resize:vertical}fieldset{min-width:0;border:1px solid var(--line);border-radius:12px;padding:12px;margin:0;display:grid;gap:10px}.choices label input{position:absolute;opacity:0}.choices span{display:block;border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer}.choices input:focus-visible+span{outline:3px solid #4183e8}.choices input[value=good]:checked+span{background:var(--good);color:white}.choices input[value=bad]:checked+span{background:var(--bad);color:white}.scores{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px}.scores label{font-size:.88rem}.status{margin-top:8px;min-height:1.5em}.status[data-error=true],.flag{color:var(--bad);font-weight:650}.task{padding:10px 12px;border-radius:9px;margin:12px 0;background:#e6f4ec;color:var(--good)}.task.pending{background:#fce3e8;color:var(--bad);font-weight:700}.flag{display:inline-block;margin-left:6px}.head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.search{display:block;max-width:360px;margin:12px 0}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,365px),1fr));gap:14px;align-items:start;margin-top:12px}.card{overflow:hidden}.card header{background:white;color:inherit;padding:14px}.card header.nominated{position:relative;padding-right:53px}.crown{position:absolute;top:12px;right:12px;display:grid;place-items:center;width:32px;height:32px;border:1px solid #efd68d;border-radius:9px;background:#fff4cf;font-size:18px;line-height:1}.peer{background:#f5f8fd;padding:12px;border-top:1px solid var(--line)}.sides{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line)}.side{min-width:0;padding:10px;background:#edf8f0;color:var(--good)}.side.bad{background:#fff0f2;color:var(--bad)}details{margin-top:7px;padding:7px 9px;border-radius:8px;background:white;color:#172943;overflow-wrap:anywhere}summary{cursor:pointer;font-weight:650}summary small{display:block;margin-left:14px;font-weight:400}.comment{white-space:pre-wrap;margin:7px 0}.score-list{display:grid;grid-template-columns:1fr auto;gap:2px 9px;margin:7px 0}.score-list dd{margin:0}.subhead{margin-top:14px}dialog{width:min(590px,calc(100% - 30px));max-height:90vh}dialog::backdrop{background:#1729438c}
+form{display:grid;gap:13px;margin-top:15px}label,legend{font-weight:650}input:not([type=checkbox],[type=radio]),textarea,select{width:100%;display:block;margin-top:4px;padding:9px 10px;border:1px solid #adc0d4;border-radius:8px;color:inherit;background:#fff}textarea{resize:vertical}fieldset{min-width:0;border:1px solid var(--line);border-radius:12px;padding:12px;margin:0;display:grid;gap:10px}.choices label input{position:absolute;opacity:0}.choices span{display:block;border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer}.choices input:focus-visible+span{outline:3px solid #4183e8}.choices input[value=good]:checked+span{background:var(--good);color:white}.choices input[value=bad]:checked+span{background:var(--bad);color:white}.scores{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px}.scores label{font-size:.88rem;display:flex;flex-direction:column;justify-content:space-between}.board-controls{display:flex;align-items:end;gap:14px;flex-wrap:wrap;margin:12px 0}.board-controls .search{flex:1 1 260px;margin:0}.peer-total{font-weight:650;margin-top:3px}.crown{width:auto;min-width:32px;padding:0 5px}.status{margin-top:8px;min-height:1.5em}.status[data-error=true],.flag{color:var(--bad);font-weight:650}.task{padding:10px 12px;border-radius:9px;margin:12px 0;background:#e6f4ec;color:var(--good)}.task.pending{background:#fce3e8;color:var(--bad);font-weight:700}.flag{display:inline-block;margin-left:6px}.head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.search{display:block;max-width:360px;margin:12px 0}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,365px),1fr));gap:14px;align-items:start;margin-top:12px}.card{overflow:hidden}.card header{background:white;color:inherit;padding:14px}.card header.nominated{position:relative;padding-right:66px}.crown{position:absolute;top:12px;right:12px;display:grid;place-items:center;width:32px;height:32px;border:1px solid #efd68d;border-radius:9px;background:#fff4cf;font-size:18px;line-height:1}.peer{background:#f5f8fd;padding:12px;border-top:1px solid var(--line)}.sides{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line)}.side{min-width:0;padding:10px;background:#edf8f0;color:var(--good)}.side.bad{background:#fff0f2;color:var(--bad)}details{margin-top:7px;padding:7px 9px;border-radius:8px;background:white;color:#172943;overflow-wrap:anywhere}summary{cursor:pointer;font-weight:650}summary small{display:block;margin-left:14px;font-weight:400}.comment{white-space:pre-wrap;margin:7px 0}.score-list{display:grid;grid-template-columns:1fr auto;gap:2px 9px;margin:7px 0}.score-list dd{margin:0}.subhead{margin-top:14px}dialog{width:min(590px,calc(100% - 30px));max-height:90vh}dialog::backdrop{background:#1729438c}
 </style>
 <body>
 <header><div><strong>Peer Review</strong><button class="secondary" id="sign-out" hidden>Sign out</button></div></header>
@@ -25,7 +25,7 @@ form{display:grid;gap:13px;margin-top:15px}label,legend{font-weight:650}input:no
 <button id="tab-preview">Submission preview and task</button>
 </nav>
 <section class="box" id="page-report"><h2>Submit a report</h2><form id="report-form"></form><p class="status" id="report-status" role="status"></p></section>
-<section class="box" id="page-group" hidden><h2 lang="th">ใบให้คะแนนสมาชิกในกลุ่ม</h2><form id="group-form"></form><p class="status" id="group-status" role="status"></p></section>
+<section class="box" id="page-group" hidden><h2>Group evaluation</h2><form id="group-form"></form><p class="status" id="group-status" role="status"></p></section>
 <section class="box" id="page-preview" hidden>
 <h2>Submission preview and task</h2>
 <p class="task" id="task" role="status"></p>
@@ -36,7 +36,16 @@ form{display:grid;gap:13px;margin-top:15px}label,legend{font-weight:650}input:no
 </section>
 <section id="board" hidden>
 <div class="head"><div><h1>Preview board</h1><p class="muted" id="board-role"></p></div><div class="toolbar"><button id="board-refresh" class="secondary">Refresh</button><button id="export" hidden>Download Excel</button></div></div>
+<div class="board-controls">
 <label class="search">Search by name or school<input type="search" id="search"></label>
+<label>Sort profiles<select id="board-sort">
+<option value="default">Default roster order</option>
+<option value="score">Total peer score</option>
+<option value="crowns">Number of nominations</option>
+<option value="good">Number of good traits</option>
+<option value="bad">Number of bad traits</option>
+</select></label>
+</div>
 <p class="status" id="board-status" role="status"></p><div class="cards" id="cards"></div>
 </section>
 <dialog class="box" id="edit-dialog"><h2>Edit report</h2><form id="edit-form"></form><p class="status" id="edit-status" role="status"></p></dialog>
@@ -47,8 +56,8 @@ const PROJECT_URL = 'https://zthhjcngwiaqmhpmluyc.supabase.co';
 const PUBLIC_KEY = 'sb_publishable_kXbo0sEzjuZuxnOQLNgs9Q_nwYReszs';
 const $ = id => document.getElementById(id);
 const rubric = [
-  ['experiment','การทดลอง'], ['theory','ทฤษฎี/ความรู้ฟิสิกส์'],
-  ['cooperation','การให้ความร่วมมือ/ช่วยเหลือในกลุ่ม'], ['leadership','ภาวะผู้นำ']
+  ['experiment','Experimentation'], ['theory','Physics knowledge'],
+  ['cooperation','Teamwork and support'], ['leadership','Leadership']
 ];
 const empty = () => ({reports:[], evaluations:[], groups:[], nominee_ids:[]});
 let session = null, data = empty(), draftId, timer, revision = 0, tab = 'report';
@@ -149,6 +158,7 @@ $('sign-out').onclick = () => {
   for (const id of ['report-form','group-form','own-submissions','cards','edit-form','student-name']) $(id).replaceChildren();
   for (const id of ['login-status','report-status','group-status','preview-status','board-status','edit-status']) status(id);
   $('search').value = '';
+  $('board-sort').value = 'default';
   $('login').hidden = false;
   $('login-form').elements.key.focus();
 };
@@ -183,6 +193,7 @@ async function refresh(manual = false) {
 }
 $('board-refresh').onclick = $('student-refresh').onclick = () => refresh(true);
 $('search').oninput = renderBoard;
+$('board-sort').onchange = renderBoard;
 document.addEventListener('visibilitychange',() => {
   if (!document.hidden && session && (session.role !== 'student' || tab === 'preview')) refresh();
 });
@@ -241,30 +252,30 @@ function setupReport(form, report = null) {
 
 function setupGroup() {
   const form = $('group-form');
-  form.replaceChildren(label('ชื่อผู้ให้คะแนน',control('input','reviewer',{readOnly:true,value:session.name})),
-    label('กลุ่ม',control('input','group_name',{required:true,maxLength:80})));
+  form.replaceChildren(label('Reviewer name',control('input','reviewer',{readOnly:true,value:session.name})),
+    label('Group',control('input','group_name',{required:true,maxLength:80})));
   const peers = session.students.filter(s => s.id !== session.id);
   for (const i of [1,2]) {
     const fieldset = el('fieldset'), scores = el('div',null,'scores');
     const target = control('select','target'+i,{required:true});
-    options(target,peers,'เลือกสมาชิก');
+    options(target,peers,'Choose a group member');
     for (const [name,text] of rubric) {
       const score = control('select',name+i,{required:true});
-      options(score,Array.from({length:6},(_,id) => ({id,name:String(id)})),'เลือกคะแนน');
+      options(score,Array.from({length:6},(_,id) => ({id,name:String(id)})),'Select score');
       scores.append(label(text+' / 5',score));
     }
-    fieldset.append(el('legend','สมาชิกคนที่ '+i),label('ชื่อ',target),scores,
-      label('ความเห็นต่อเพื่อน พร้อมระบุข้อดีและข้อเสีย',control('textarea','comment'+i,{required:true,maxLength:4000,rows:4})),
-      label('ติดธงเพื่อให้พิจารณาเป็นพิเศษ',control('input','flagged'+i,{type:'checkbox'})));
+    fieldset.append(el('legend','Group member '+i),label('Name',target),scores,
+      label('Comment on strengths and areas for improvement',control('textarea','comment'+i,{required:true,maxLength:4000,rows:4})),
+      label('Flag for special attention',control('input','flagged'+i,{type:'checkbox'})));
     form.append(fieldset);
   }
   const nominee = control('select','nominee'), reason = control('textarea','reason',{maxLength:4000,rows:3});
   const submit = el('button','Submit group evaluation');
-  form.append(label('เสนอชื่อตัวแทนกลุ่ม (ไม่บังคับและไม่มีผลต่อคะแนน)',nominee),label('เหตุผล',reason),submit);
+  form.append(label('Nominate a group representative (optional, does not affect scores)',nominee),label('Reason',reason),submit);
   const refreshNominees = () => {
     const previous = nominee.value;
     const ids = [session.id,Number(form.elements.target1.value),Number(form.elements.target2.value)];
-    options(nominee,session.students.filter(s=>ids.includes(s.id)),'ไม่เสนอชื่อ');
+    options(nominee,session.students.filter(s=>ids.includes(s.id)),'No nomination');
     if ([...nominee.options].some(o=>o.value===previous)) nominee.value=previous;
     reason.required=Boolean(nominee.value);
   };
@@ -314,7 +325,7 @@ function evaluationDetails(e, title) {
   if (e.flagged) summary.append(el('span','⚑ Needs attention','flag'));
   const scores = el('dl',null,'score-list');
   for (const [key,text] of rubric) scores.append(el('dt',text),el('dd',e[key]+' / 5'));
-  detail.append(summary,el('p','กลุ่ม '+e.group_name,'muted'),scores,el('p',e.comment,'comment'));
+  detail.append(summary,el('p','Group: '+e.group_name,'muted'),scores,el('p',e.comment,'comment'));
   return detail;
 }
 function reportDetails(r, title, byline) {
@@ -349,37 +360,53 @@ function updateStudent() {
   const content = $('own-submissions');
   content.replaceChildren(el('h3','My group evaluation','subhead'));
   if (group) {
-    content.append(el('p','กลุ่ม '+group.group_name,'muted'));
-    if (group.nominee != null) content.append(el('p','ตัวแทนกลุ่ม '+nameOf(group.nominee)),el('p',group.reason,'comment'));
+    content.append(el('p','Group: '+group.group_name,'muted'));
+    if (group.nominee != null) content.append(el('p','Nominated representative: '+nameOf(group.nominee)),el('p',group.reason,'comment'));
     for (const e of data.evaluations) content.append(evaluationDetails(e,nameOf(e.target)));
   } else content.append(el('p','No group evaluation submitted.','muted'));
   content.append(el('h3','My reports','subhead'));
   for (const r of data.reports) content.append(reportDetails(r,r.summary,nameOf(r.target)+' · '+(r.trait === 'good' ? 'Good traits' : 'Bad traits')));
   if (!data.reports.length) content.append(el('p','No reports submitted.','muted'));
 }
+function boardProfiles(students, records, query, order) {
+  return students.filter(s => (s.name+' '+s.school).toLocaleLowerCase().includes(query)).map(student => {
+    const evaluations = records.evaluations.filter(e => e.target === student.id);
+    const reports = records.reports.filter(r => r.target === student.id);
+    const score = evaluations.reduce((total,e) => total + rubric.reduce((sum,[key]) => sum + e[key],0),0);
+    return {
+      student,evaluations,reports,score,
+      crowns:records.nominee_counts?.[student.id] ?? Number(records.nominee_ids?.includes(student.id) ?? false),
+      good:reports.filter(r => r.trait === 'good').length,
+      bad:reports.filter(r => r.trait === 'bad').length
+    };
+  }).sort((a,b) => (order === 'default' ? 0 : b[order] - a[order]) || a.student.id - b.student.id);
+}
+
 function renderBoard() {
   if (!session || session.role === 'student') return;
   const list = $('cards'), query = $('search').value.trim().toLocaleLowerCase();
   const open = new Set([...list.querySelectorAll('details[open]')].map(d=>d.dataset.id));
-  const students = session.students.filter(s=>(s.name+' '+s.school).toLocaleLowerCase().includes(query));
-  const nominees = new Set(data.nominee_ids ?? []);
-  const cards = students.map(s => {
-    const evaluations = data.evaluations.filter(e=>e.target===s.id);
+  const profiles = boardProfiles(session.students,data,query,$('board-sort').value);
+  const cards = profiles.map(({student:s,evaluations,reports,score,crowns,good,bad}) => {
     const card = el('article',null,'card'), title = el('header');
     const heading = el('h2',s.name);
     if (evaluations.some(e=>e.flagged)) heading.append(el('span','⚑','flag'));
     title.append(heading,el('p',s.school,'muted'));
-    if (nominees.has(s.id)) {
+    if (crowns > 0) {
       title.classList.add('nominated');
-      const crown = el('span','👑','crown');
-      crown.title = 'Nominated as group representative';
+      const crown = el('span','👑 '+crowns,'crown');
+      crown.title = crowns+' group representative nomination'+(crowns === 1 ? '' : 's');
       crown.setAttribute('role','img');
       crown.setAttribute('aria-label',crown.title);
       title.append(crown);
     }
     const peer = el('section',null,'peer');
     peer.append(el('h3','Peer review'));
-    if (!evaluations.length) peer.append(el('small','No evaluations'));
+    if (evaluations.length) {
+      const count = evaluations.length;
+      peer.append(el('p','Total peer score: '+score+' / '+(count*rubric.length*5),'peer-total'),
+        el('small',count+' evaluation'+(count === 1 ? '' : 's')));
+    } else peer.append(el('small','No evaluations'));
     for (const e of evaluations) {
       const item = evaluationDetails(e,e.author_name);
       item.dataset.id = 'peer-'+e.author+'-'+s.id;
@@ -389,8 +416,8 @@ function renderBoard() {
     const sides = el('div',null,'sides');
     for (const [trait,text] of [['good','Good traits'],['bad','Bad traits']]) {
       const side = el('section',null,'side '+trait);
-      side.append(el('h3',text));
-      const matches = data.reports.filter(r=>r.target===s.id && r.trait===trait);
+      side.append(el('h3',text+' ('+(trait === 'good' ? good : bad)+')'));
+      const matches = reports.filter(r=>r.trait===trait);
       if (!matches.length) side.append(el('small','No reports'));
       for (const r of matches) {
         const item = reportDetails(r,r.summary,r.author_name);
