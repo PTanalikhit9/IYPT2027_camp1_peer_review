@@ -272,17 +272,8 @@ function setupGroup() {
   const nominee = control('select','nominee'), reason = control('textarea','reason',{maxLength:4000,rows:3});
   const submit = el('button','Submit group evaluation');
   form.append(label('Nominate a group representative (optional, does not affect scores)',nominee),label('Reason',reason),submit);
-  const refreshNominees = () => {
-    const previous = nominee.value;
-    const ids = [session.id,Number(form.elements.target1.value),Number(form.elements.target2.value)];
-    options(nominee,session.students.filter(s=>ids.includes(s.id)),'No nomination');
-    if ([...nominee.options].some(o=>o.value===previous)) nominee.value=previous;
-    reason.required=Boolean(nominee.value);
-  };
-  refreshNominees();
-  form.oninput = event => {
-    if (['target1','target2','nominee'].includes(event.target.name)) refreshNominees();
-  };
+  options(nominee,session.students,'No nomination');
+  nominee.onchange = () => {reason.required = Boolean(nominee.value);};
   form.onsubmit = async event => {
     event.preventDefault();
     if (data.groups.length || submit.disabled) return;
